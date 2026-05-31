@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Brownie Propósito 💍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gn-dark:  #1B4D30;
+      --gn-mid:   #2E7D52;
+      --gn-soft:  #4A9E6E;
+      --gn-light: #A8D4B8;
+      --gn-pale:  #EEF6F1;
+      --gn-bg:    #F5FAF7;
+      --gold:     #B8924A;
+      --gold-lt:  #E8D5A8;
+      --cream:    #FAF8F3;
+      --white:    #FFFFFF;
+      --text:     #1B3A27;
+      --text-mid: #2E6645;
+      --text-lt:  #5A8A6A;
+      --green-ok: #27AE60;
+      --yellow:   #C4961A;
+      --blue:     #1A6FA0;
+      --red:      #C0392B;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:'Poppins',sans-serif;background:var(--gn-bg);color:var(--text);max-width:600px;margin:0 auto;min-height:100vh}
+
+    /* ── HEADER ── */
+    .header{
+      background:linear-gradient(170deg,#122D1C 0%,#1B4D30 45%,#245E3A 100%);
+      color:#fff;padding:32px 24px 28px;text-align:center;position:relative;overflow:hidden;
+    }
+    .header::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 50% -20%,rgba(184,146,74,.18) 0%,transparent 60%);
+    }
+    .header::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(184,146,74,.5),transparent);
+    }
+
+    /* Monogram SVG */
+    .monogram-wrap{display:flex;justify-content:center;margin-bottom:14px}
+    .monogram-wrap svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+
+    .header-names{
+      font-family:'Great Vibes',cursive;font-size:2.8rem;
+      color:#E8D5A8;text-shadow:1px 2px 8px rgba(0,0,0,.4);
+      line-height:1;margin-bottom:6px;
+    }
+    .header-date{
+      font-family:'Cormorant Garamond',serif;font-size:.82rem;
+      letter-spacing:4px;text-transform:uppercase;
+      color:rgba(232,213,168,.7);margin-bottom:16px;
+    }
+    .header-divider{
+      width:60px;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(184,146,74,.7),transparent);
+      margin:0 auto 14px;
+    }
+    .header-app-name{
+      font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;
+      color:#E8D5A8;letter-spacing:1px;margin-bottom:4px;
+    }
+    .header-verse{
+      font-size:.72rem;color:rgba(232,213,168,.65);font-style:italic;
+      max-width:330px;margin:0 auto 12px;line-height:1.7;
+      padding:8px 14px;border:1px solid rgba(184,146,74,.22);border-radius:10px;
+      background:rgba(0,0,0,.18);
+    }
+    .header-verse strong{
+      display:block;color:rgba(232,213,168,.9);font-style:normal;
+      font-weight:700;font-size:.68rem;margin-top:4px;letter-spacing:.4px;
+    }
+    .header-sub{font-size:.85rem;color:#C8E6D4;font-weight:500}
+
+    /* ── STATS ── */
+    .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px;background:#fff}
+    @media(min-width:420px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+    .stat-card{background:var(--gn-pale);border-radius:14px;padding:12px 14px;border-top:3px solid var(--gn-dark)}
+    .stat-icon{font-size:1rem;margin-bottom:2px}
+    .stat-val{font-size:1.25rem;font-weight:700;color:var(--gn-dark);line-height:1.1}
+    .stat-lbl{font-size:.6rem;color:var(--text-mid);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+    /* ── PROGRESS ── */
+    .prog-wrap{background:#fff;padding:12px 14px;border-top:1px solid #ddeee4}
+    .prog-head{display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-mid);font-weight:600;margin-bottom:5px}
+    .prog-track{background:var(--gn-light);border-radius:20px;height:9px;overflow:hidden}
+    .prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--gn-mid),var(--gn-dark));transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+    /* ── TABS ── */
+    .tabs-wrap{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+    .tabs{display:flex}
+    .tab{flex:1;padding:11px 2px;font-size:.68rem;font-weight:600;color:#aaa;text-align:center;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;font-family:'Poppins',sans-serif}
+    .tab-ct{display:inline-block;background:#eee;color:#aaa;border-radius:20px;font-size:.58rem;padding:0 5px;margin-left:2px;font-weight:700}
+    .tab.active{color:var(--gn-dark);border-bottom-color:var(--gn-dark)}
+    .tab.active .tab-ct{background:var(--gn-pale);color:var(--gn-dark)}
+
+    /* ── TOOLBAR ── */
+    .toolbar{display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #ddeee4;align-items:center}
+    .search-inp{flex:1;padding:9px 14px;border:2px solid var(--gn-light);border-radius:24px;font-family:'Poppins',sans-serif;font-size:.82rem;outline:none;color:var(--text);background:var(--gn-pale)}
+    .search-inp:focus{border-color:var(--gn-mid);background:#fff}
+    .sync-btn{padding:9px 12px;border:2px solid var(--gn-light);border-radius:24px;background:var(--gn-pale);font-family:'Poppins',sans-serif;font-size:.72rem;font-weight:600;color:var(--text-mid);cursor:pointer;white-space:nowrap}
+    .sync-btn:active{background:var(--gn-light)}
+
+    /* ── ORDERS ── */
+    .orders-wrap{padding:10px 12px 110px}
+    .section-lbl{font-family:'Cormorant Garamond',serif;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gn-mid);padding:8px 4px 3px;border-bottom:1px solid var(--gn-light);margin-bottom:8px}
+    .order-card{background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(27,77,48,.07);overflow:hidden;border-left:5px solid var(--gn-mid);transition:opacity .3s}
+    .order-card.delivered{border-left-color:var(--green-ok);opacity:.78}
+    .order-card.pending-card{border-left-color:var(--yellow)}
+    .order-card.today-card{border-left-color:var(--gold);box-shadow:0 3px 18px rgba(184,146,74,.2)}
+    .card-inner{position:relative}
+    .card-top{padding:13px 13px 9px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+    .card-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--gn-dark)}
+    .card-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+    .badge{padding:2px 8px;border-radius:20px;font-size:.58rem;font-weight:700;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap}
+    .b-pago{background:#D4EDDA;color:#145523}
+    .b-npago{background:#FFF3CD;color:#7D5A00}
+    .b-entregue{background:#D4EDDA;color:#145523}
+    .b-hoje{background:linear-gradient(90deg,#FDEAC5,#F5D48A);color:#7A5C10}
+    .b-confirmar{background:#FFF3CD;color:#7D5A00}
+    .b-data{background:#D6EAF8;color:#1A4F75}
+    .b-retirou{background:var(--gn-pale);color:var(--gn-dark)}
+    .card-price{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--gn-dark);white-space:nowrap}
+    .card-body{padding:0 13px 13px}
+    .combo-tag{display:inline-block;background:var(--gn-pale);color:var(--text-mid);border:1px solid var(--gn-light);border-radius:8px;padding:3px 9px;font-size:.72rem;font-weight:600;margin-bottom:5px}
+    .items-text{font-size:.74rem;color:#777;margin-bottom:7px}
+    .addr-row{display:flex;align-items:flex-start;gap:7px;margin-top:7px}
+    .addr-text{font-size:.72rem;color:#555;flex:1;line-height:1.45}
+    .maps-btn{display:inline-flex;align-items:center;gap:3px;background:var(--gn-dark);color:#fff;border:none;padding:6px 11px;border-radius:20px;font-size:.67rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;font-family:'Poppins',sans-serif}
+    .maps-btn:active{opacity:.82}
+    .notes-box{margin-top:7px;padding:5px 10px;background:#F8FBF9;border-left:3px solid var(--gn-light);border-radius:0 8px 8px 0;font-size:.7rem;color:#888;font-style:italic;line-height:1.5}
+    .del-date{display:inline-block;margin-top:5px;font-size:.7rem;font-weight:600;color:var(--blue);background:#D6EAF8;padding:2px 8px;border-radius:6px}
+    .btn-deliver{width:100%;margin-top:11px;padding:9px;border:2px solid var(--green-ok);background:transparent;color:var(--green-ok);border-radius:10px;font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .2s}
+    .btn-deliver:active{transform:scale(.97)}
+    .btn-deliver.is-delivered{background:var(--green-ok);color:#fff}
+    .btn-undo{width:100%;margin-top:5px;padding:6px;border:1px solid #ddd;background:transparent;color:#bbb;border-radius:8px;font-family:'Poppins',sans-serif;font-size:.7rem;cursor:pointer}
+    .btn-edit{position:absolute;top:10px;right:10px;background:none;border:none;font-size:.85rem;cursor:pointer;opacity:.35;padding:4px}
+
+    /* ── DASHBOARD ── */
+    .dash-wrap{padding:12px}
+    .dash-sec{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--gn-dark);text-transform:uppercase;letter-spacing:2px;margin:16px 0 8px;padding-left:4px;border-bottom:1px solid var(--gn-light);padding-bottom:4px}
+    .combo-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(27,77,48,.06)}
+    .combo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+    .combo-name{font-size:.82rem;font-weight:700;color:var(--gn-dark)}
+    .combo-stats{text-align:right}
+    .combo-count{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--gn-mid);display:block;line-height:1}
+    .combo-rev{font-size:.62rem;color:#999}
+    .bar-track{background:var(--gn-light);border-radius:20px;height:7px;overflow:hidden}
+    .bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--gn-mid),var(--gn-dark))}
+    .sum-row{background:#fff;border-radius:14px;padding:13px;margin-bottom:8px;box-shadow:0 2px 8px rgba(27,77,48,.06);display:flex;justify-content:space-between;align-items:center}
+    .sum-lbl{font-size:.8rem;color:var(--text-mid);font-weight:500}
+    .sum-val{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--gn-dark)}
+
+    /* ── FAB ── */
+    .fab{position:fixed;bottom:24px;right:16px;width:56px;height:56px;background:linear-gradient(135deg,var(--gn-mid),var(--gn-dark));color:#fff;border:none;border-radius:50%;font-size:1.6rem;cursor:pointer;box-shadow:0 4px 20px rgba(27,77,48,.4);z-index:50;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+    .fab:active{transform:scale(.91)}
+
+    /* ── MODAL ── */
+    .modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-end}
+    .modal-ov.open{display:flex}
+    .modal-sheet{background:#fff;border-radius:24px 24px 0 0;padding:18px 16px 36px;width:100%;max-height:92vh;overflow-y:auto}
+    .modal-handle{width:38px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 14px}
+    .modal-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gn-dark);text-align:center;margin-bottom:18px}
+    .fg{margin-bottom:13px}
+    .fl{display:block;font-size:.68rem;font-weight:700;color:var(--text-mid);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+    .fc{width:100%;padding:9px 13px;border:2px solid var(--gn-light);border-radius:10px;font-family:'Poppins',sans-serif;font-size:.85rem;outline:none;color:var(--text);-webkit-appearance:none;background:#fff}
+    .fc:focus{border-color:var(--gn-mid)}
+    .fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .ck-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:3px}
+    .ck-lbl{display:flex;align-items:center;gap:5px;font-size:.8rem;font-weight:500;cursor:pointer;color:var(--text)}
+    .ck-lbl input{width:15px;height:15px;cursor:pointer;accent-color:var(--gn-dark)}
+    .btn-primary{width:100%;padding:13px;background:linear-gradient(135deg,var(--gn-mid),var(--gn-dark));color:#fff;border:none;border-radius:14px;font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:8px}
+    .btn-secondary{width:100%;padding:10px;background:transparent;color:#bbb;border:1px solid #e0e0e0;border-radius:14px;font-family:'Poppins',sans-serif;font-size:.85rem;cursor:pointer;margin-top:7px}
+    .btn-danger{width:100%;padding:10px;background:transparent;color:var(--red);border:1px solid var(--red);border-radius:14px;font-family:'Poppins',sans-serif;font-size:.82rem;cursor:pointer;margin-top:7px}
+
+    /* ── UTILS ── */
+    .hidden{display:none!important}
+    .empty-state{text-align:center;padding:60px 20px;color:#ccc}
+    .empty-ico{font-size:3rem;margin-bottom:10px}
+    .empty-txt{font-size:.88rem}
+    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gn-dark);color:#fff;padding:10px 20px;border-radius:30px;font-size:.82rem;font-weight:500;z-index:200;opacity:0;transition:all .3s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+  <!-- Monogram MK — brasão floral -->
+  <div class="monogram-wrap">
+    <svg width="110" height="130" viewBox="0 0 110 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Escudo central -->
+      <path d="M55 118 C55 118 14 98 14 62 L14 28 C14 26 16 24 18 24 L92 24 C94 24 96 26 96 28 L96 62 C96 98 55 118 55 118Z"
+            fill="rgba(255,255,255,0.07)" stroke="rgba(184,146,74,0.75)" stroke-width="1.2"/>
+
+      <!-- Folhas e flores - topo -->
+      <g stroke="rgba(184,146,74,0.8)" stroke-width="1" fill="none">
+        <!-- Coroa/folhas no topo -->
+        <path d="M55 6 C55 6 55 12 55 16" stroke-width="1.2"/>
+        <path d="M55 8 C52 5 48 4 45 6 C48 7 51 9 53 12"/>
+        <path d="M55 8 C58 5 62 4 65 6 C62 7 59 9 57 12"/>
+        <path d="M45 10 C42 7 38 7 35 9 C38 10 41 12 44 14"/>
+        <path d="M65 10 C68 7 72 7 75 9 C72 10 69 12 66 14"/>
+        <circle cx="55" cy="6" r="1.5" fill="rgba(184,146,74,0.7)"/>
+        <circle cx="43" cy="8" r="1" fill="rgba(184,146,74,0.6)"/>
+        <circle cx="67" cy="8" r="1" fill="rgba(184,146,74,0.6)"/>
+
+        <!-- Flores laterais topo -->
+        <circle cx="30" cy="20" r="3" stroke="rgba(184,146,74,0.6)"/>
+        <circle cx="30" cy="20" r="1.2" fill="rgba(184,146,74,0.5)"/>
+        <path d="M27 20 C25 18 25 15 27 14"/>
+        <path d="M33 20 C35 18 35 15 33 14"/>
+        <path d="M30 17 C28 15 28 12 30 11"/>
+        <path d="M30 23 C28 25 28 28 30 29"/>
+
+        <circle cx="80" cy="20" r="3" stroke="rgba(184,146,74,0.6)"/>
+        <circle cx="80" cy="20" r="1.2" fill="rgba(184,146,74,0.5)"/>
+        <path d="M77 20 C75 18 75 15 77 14"/>
+        <path d="M83 20 C85 18 85 15 83 14"/>
+        <path d="M80 17 C82 15 82 12 80 11"/>
+        <path d="M80 23 C82 25 82 28 80 29"/>
+
+        <!-- Ornamentos laterais -->
+        <path d="M14 50 C10 48 7 44 8 40 C10 44 13 46 16 48"/>
+        <path d="M96 50 C100 48 103 44 102 40 C100 44 97 46 94 48"/>
+        <path d="M14 65 C9 64 6 60 7 56 C10 60 12 62 15 64"/>
+        <path d="M96 65 C101 64 104 60 103 56 C100 60 98 62 95 64"/>
+
+        <!-- Flores na base -->
+        <path d="M35 110 C32 106 30 102 32 98 C34 102 36 106 38 108"/>
+        <path d="M75 110 C78 106 80 102 78 98 C76 102 74 106 72 108"/>
+        <path d="M42 116 C40 112 40 108 43 105"/>
+        <path d="M68 116 C70 112 70 108 67 105"/>
+
+        <!-- Linha ornamental inferior do escudo -->
+        <path d="M30 24 C35 22 45 21 55 21 C65 21 75 22 80 24" stroke-width="0.8"/>
+      </g>
+
+      <!-- Letras MK -->
+      <text x="55" y="82" text-anchor="middle"
+            font-family="'Great Vibes', cursive" font-size="38"
+            fill="rgba(232,213,168,0.95)"
+            style="filter:drop-shadow(0 1px 3px rgba(0,0,0,0.4))">MK</text>
+    </svg>
+  </div>
+
+  <div class="header-names">Murilo &amp; Kethellen</div>
+  <div class="header-date">06 &nbsp;|&nbsp; DEZ &nbsp;|&nbsp; 2026</div>
+  <div class="header-divider"></div>
+  <div class="header-app-name">Brownie Propósito 🍫</div>
+  <div class="header-verse">
+    "A caridade é sofredora, é benigna; a caridade não é invejosa; a caridade não trata com leviandade, não se ensoberbece. Não se porta com indecência, não busca os seus interesses, não se irrita, não suspeita mal. Não folga com a injustiça, mas folga com a verdade. Tudo sofre, tudo crê, tudo espera, tudo suporta."
+    <strong>1 Coríntios 13:4-7</strong>
+  </div>
+  <div class="header-sub">Cada brownie é um passo para o altar! 💍✨</div>
+</header>
+
+<!-- STATS -->
+<div class="stats-grid" id="statsGrid"></div>
+
+<!-- PROGRESS -->
+<div class="prog-wrap">
+  <div class="prog-head">
+    <span>Progresso de entregas</span>
+    <span id="progLabel">–</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('todos')">Todos <span class="tab-ct" id="ct-todos">0</span></div>
+    <div class="tab" onclick="switchTab('entregar')">A Entregar <span class="tab-ct" id="ct-entregar">0</span></div>
+    <div class="tab" onclick="switchTab('entregues')">Entregues <span class="tab-ct" id="ct-entregues">0</span></div>
+    <div class="tab" onclick="switchTab('dashboard')">Dashboard</div>
+  </div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar" id="toolbar">
+  <input class="search-inp" id="searchInp" placeholder="🔍  Buscar por nome..." oninput="render()">
+  <button class="sync-btn" onclick="showSyncMenu()">⇄ Sync</button>
+</div>
+
+<!-- ORDERS VIEW -->
+<div class="orders-wrap hidden" id="ordersView">
+  <div id="ordersList"></div>
+</div>
+
+<!-- DASHBOARD VIEW -->
+<div class="dash-wrap hidden" id="dashView"></div>
+
+<!-- FAB -->
+<button class="fab" onclick="openModal()">+</button>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-ov" id="modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalTitle">Novo Pedido 🍫</div>
+    <form id="orderForm" onsubmit="saveOrder(event)">
+      <input type="hidden" id="fId">
+      <div class="fg"><label class="fl">Nome do cliente *</label><input type="text" class="fc" id="fName" required placeholder="Ex: Maria Silva"></div>
+      <div class="fg">
+        <label class="fl">Combo</label>
+        <select class="fc" id="fCombo">
+          <option value="nosso_sonho">Combo Nosso Sonho 💍 — 4 recheados (R$56)</option>
+          <option value="amor_em_dobro" selected>Combo Amor em Dobro 🍫 — 2 recheados (R$28)</option>
+          <option value="amor_fe">Combo Amor &amp; Fé 👫 — 1 simples + 1 recheado (R$23)</option>
+          <option value="individual_simples">Individual Simples (R$10)</option>
+          <option value="individual_recheado">Individual Recheado (R$15)</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </div>
+      <div class="fr">
+        <div class="fg"><label class="fl">Valor pago (R$)</label><input type="number" class="fc" id="fPrice" step="0.01" min="0" placeholder="0,00"></div>
+        <div class="fg"><label class="fl">Data de entrega</label><input type="date" class="fc" id="fDate"></div>
+      </div>
+      <div class="fg"><label class="fl">Sabores / itens</label><input type="text" class="fc" id="fItems" placeholder="Ex: 2 brigadeiro, 1 doce de leite"></div>
+      <div class="fg"><label class="fl">Endereço completo</label><input type="text" class="fc" id="fAddress" placeholder="Rua, número, bairro, cidade"></div>
+      <div class="fg"><label class="fl">Observações</label><input type="text" class="fc" id="fNotes" placeholder="Ex: Entregar junto com..."></div>
+      <div class="fg">
+        <div class="ck-row">
+          <label class="ck-lbl"><input type="checkbox" id="fPaid"> Pago</label>
+          <label class="ck-lbl"><input type="checkbox" id="fDelivered"> Entregue</label>
+          <label class="ck-lbl"><input type="checkbox" id="fPickup"> Veio retirar</label>
+          <label class="ck-lbl"><input type="checkbox" id="fPending"> A confirmar</label>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">💾 Salvar</button>
+      <button type="button" class="btn-danger hidden" id="btnDelete" onclick="deleteCurrentOrder()">🗑 Excluir pedido</button>
+      <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+<!-- SYNC MODAL -->
+<div class="modal-ov" id="syncModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⇄ Sincronizar entre dispositivos</div>
+    <p style="font-size:.8rem;color:#888;text-align:center;margin-bottom:18px;line-height:1.6">Exporte os dados e mande pelo WhatsApp para a Kethellen. Ela importa e pronto — as duas telas ficam iguais!</p>
+    <button class="btn-primary" onclick="exportData()">📤 Exportar dados (baixar arquivo)</button>
+    <label class="btn-primary" style="display:block;text-align:center;margin-top:8px;cursor:pointer;border-radius:14px;padding:13px">
+      📥 Importar dados
+      <input type="file" accept=".json" onchange="importData(event)" style="display:none">
+    </label>
+    <button class="btn-secondary" onclick="resetToInitial()">↺ Restaurar dados originais</button>
+    <button class="btn-secondary" onclick="document.getElementById('syncModal').classList.remove('open')">Fechar</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================================================
+   DATA
+====================================================== */
+const COMBOS = {
+  nosso_sonho:        'Combo Nosso Sonho 💍',
+  amor_em_dobro:      'Combo Amor em Dobro 🍫',
+  amor_fe:            'Combo Amor & Fé 👫',
+  individual_simples: 'Individual Simples',
+  individual_recheado:'Individual Recheado',
+  custom:             'Personalizado'
+};
+
+const SEED = [
+  {id:1,  name:'Thierry',                    combo:'amor_em_dobro',      items:'2 brownies recheados',            pricePaid:30, address:null, pickup:true,  paid:true,  delivered:true,  deliverToday:false, deliveryDate:null,       pending:false, notes:'Veio retirar. Pagou R$30.'},
+  {id:2,  name:'Luccas (Vila Galvão)',        combo:'nosso_sonho',        items:'2 doce de leite + 2 brigadeiro',  pricePaid:56, address:'Residencial Cidade Maia, Guarulhos, SP', pickup:false, paid:true, delivered:true, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:3,  name:'Claudia',                    combo:'amor_em_dobro',      items:'2 recheados + 1 simples',         pricePaid:38, address:null, pickup:true,  paid:true,  delivered:true,  deliverToday:false, deliveryDate:null,       pending:false, notes:'Veio retirar. Combo + brownie simples.'},
+  {id:4,  name:'Cândida',                    combo:'amor_em_dobro',      items:'1 doce de leite + 1 brigadeiro',  pricePaid:28, address:'Rua Maria de Fátima Kida, 326, Jardim Santa Bárbara, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:true, deliveryDate:null, pending:false, notes:'Igreja do Jardim Santa Bárbara'},
+  {id:5,  name:'Julianna Thaís',             combo:'amor_em_dobro',      items:'2 doce de leite',                 pricePaid:28, address:null, pickup:false, paid:true,  delivered:false, deliverToday:false, deliveryDate:null,       pending:false, notes:'Endereço a confirmar'},
+  {id:6,  name:'Daiane (Parque das Nações)', combo:'amor_fe',            items:'1 brigadeiro + 1 simples',        pricePaid:0,  address:'Hospital Geral de Guarulhos, Guarulhos, SP', pickup:false, paid:false, delivered:false, deliverToday:false, deliveryDate:'2026-05-09', pending:false, notes:'Pagamento pendente. Entrega agendada 09/05/2026.'},
+  {id:7,  name:'Lucas Brum',                 combo:'amor_em_dobro',      items:'2 doce de leite',                 pricePaid:28, address:'Cecap, Condomínio São Paulo, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:false, deliveryDate:null, pending:false, notes:'Entregar no Cecap Condomínio São Paulo'},
+  {id:8,  name:'Renato Vieira',              combo:'nosso_sonho',        items:'4 brigadeiro',                    pricePaid:56, address:'Rua Consul Orestes Correa, 295, Ap 91B, Macedo, Guarulhos, SP 07197-040', pickup:false, paid:true, delivered:false, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:9,  name:'Cindel',                     combo:'amor_em_dobro',      items:'1 de cada',                       pricePaid:28, address:'Salão do Patrick, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:false, deliveryDate:null, pending:false, notes:'Entregar no Salão do Patrick'},
+  {id:10, name:'Murillo',                    combo:'amor_fe',            items:'1 doce de leite + 1 simples',     pricePaid:23, address:null, pickup:false, paid:true,  delivered:false, deliverToday:false, deliveryDate:null,       pending:false, notes:'Endereço a confirmar'},
+  {id:11, name:'Daniella (mãe do Murillo)',  combo:'amor_em_dobro',      items:'1 de cada',                       pricePaid:28, address:'Salão do Patrick, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:false, deliveryDate:null, pending:false, notes:'Entregar junto com Cindel no Salão do Patrick'},
+  {id:12, name:'Raquelzinha',                combo:'amor_fe',            items:'1 brigadeiro + 1 simples',        pricePaid:25, address:null, pickup:false, paid:true,  delivered:false, deliverToday:false, deliveryDate:null,       pending:false, notes:'Pagou R$25. Endereço a confirmar.'},
+  {id:13, name:'Irmã dos Lacinhos',          combo:'amor_em_dobro',      items:'1 de cada',                       pricePaid:28, address:'Rua Oboé, 80, Ap 32, Bloco Mikonos, Vila Fátima, Guarulhos, SP', pickup:false, paid:true, delivered:true, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:14, name:'Carolzinha',                 combo:'nosso_sonho',        items:'4 brigadeiro',                    pricePaid:56, address:null, pickup:false, paid:true,  delivered:false, deliverToday:true,  deliveryDate:null,       pending:false, notes:'Entregar no condomínio da tia — endereço a confirmar'},
+  {id:15, name:'Sulamita',                   combo:'amor_fe',            items:'1 doce de leite + 1 simples',     pricePaid:23, address:'Rua Oboé, 80, Vila Fátima, Guarulhos, SP', pickup:false, paid:true, delivered:true, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:16, name:'Ester Ledo',                 combo:'amor_em_dobro',      items:'1 doce de leite + 1 brigadeiro',  pricePaid:28, address:'Estrada do Zircônio, 1093, Primavera, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:17, name:'Flaviane',                   combo:'amor_em_dobro',      items:'1 de cada',                       pricePaid:28, address:'Rua Maria de Fátima Kida, 326, Jardim Santa Bárbara, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:true, deliveryDate:null, pending:false, notes:'Igreja do Jardim Santa Bárbara'},
+  {id:18, name:'Larissa',                    combo:'amor_em_dobro',      items:'A confirmar',                     pricePaid:28, address:null, pickup:false, paid:true,  delivered:false, deliverToday:false, deliveryDate:null,       pending:false, notes:'Endereço e sabores a confirmar'},
+  {id:19, name:'Ariane Macedo',              combo:'amor_em_dobro',      items:'A confirmar',                     pricePaid:28, address:null, pickup:false, paid:true,  delivered:false, deliverToday:false, deliveryDate:null,       pending:false, notes:'Endereço e sabores a confirmar'},
+  {id:20, name:'Heloísa',                    combo:'individual_recheado', items:'1 doce de leite',                pricePaid:15, address:'Rua Romão Gomes, Vila União, Guarulhos, SP', pickup:false, paid:true, delivered:true, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:21, name:'Gabi Macedo',                combo:'custom',             items:'24 brownies simples',             pricePaid:0,  address:null, pickup:false, paid:false, delivered:false, deliverToday:false, deliveryDate:null,       pending:true,  notes:'⚠️ PEDIDO A CONFIRMAR — 24 brownies simples (R$240)'},
+  {id:22, name:'Carol',                      combo:'amor_em_dobro',      items:'1 de cada',                       pricePaid:28, address:'Rua Itambaracá, 174, Guarulhos, SP', pickup:false, paid:true, delivered:true, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:23, name:'Dudu',                       combo:'amor_em_dobro',      items:'2 brigadeiro',                    pricePaid:28, address:null, pickup:false, paid:true,  delivered:true,  deliverToday:false, deliveryDate:null,       pending:false, notes:null},
+  {id:24, name:'Thamires',                   combo:'amor_em_dobro',      items:'2 doce de leite',                 pricePaid:28, address:'Rua São Francisco, 47, Vila União, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:25, name:'Tia Léo',                    combo:'amor_em_dobro',      items:'1 de cada',                       pricePaid:28, address:'Rua Serra do Japi, Vila União, Guarulhos, SP', pickup:false, paid:true, delivered:false, deliverToday:false, deliveryDate:null, pending:false, notes:null},
+  {id:26, name:'Irmã Márcia (sogra)',         combo:'individual_recheado', items:'1 recheado (sabor a confirmar)', pricePaid:15, address:null, pickup:false, paid:true,  delivered:true,  deliverToday:false, deliveryDate:null,       pending:false, notes:'Sabor a confirmar'}
+];
+
+/* ======================================================
+   STATE
+====================================================== */
+let orders = loadOrders();
+let currentTab = 'todos';
+let nextId = Math.max(...orders.map(o => o.id)) + 1;
+
+function loadOrders() {
+  try {
+    const s = localStorage.getItem('brownie_v4');
+    if (!s) return deepCopy(SEED);
+    const saved = JSON.parse(s);
+    const savedIds = new Set(saved.map(o => o.id));
+    const missing = SEED.filter(o => !savedIds.has(o.id));
+    return [...saved, ...missing];
+  } catch(e) { return deepCopy(SEED); }
+}
+function saveOrders() { localStorage.setItem('brownie_v4', JSON.stringify(orders)); }
+function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
+
+/* ======================================================
+   RENDER
+====================================================== */
+function render() {
+  renderStats();
+  const isDB = currentTab === 'dashboard';
+  document.getElementById('toolbar').classList.toggle('hidden', isDB);
+  document.getElementById('ordersView').classList.toggle('hidden', isDB);
+  document.getElementById('dashView').classList.toggle('hidden', !isDB);
+
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', ['todos','entregar','entregues','dashboard'][i] === currentTab);
+  });
+
+  if (isDB) { renderDashboard(); return; }
+
+  const q = (document.getElementById('searchInp').value||'').toLowerCase().trim();
+  let list = orders.filter(o => {
+    if (q && !o.name.toLowerCase().includes(q)) return false;
+    if (currentTab === 'entregar')  return !o.delivered;
+    if (currentTab === 'entregues') return  o.delivered;
+    return true;
+  });
+
+  document.getElementById('ct-todos').textContent     = orders.length;
+  document.getElementById('ct-entregar').textContent  = orders.filter(o => !o.delivered).length;
+  document.getElementById('ct-entregues').textContent = orders.filter(o =>  o.delivered).length;
+
+  const el = document.getElementById('ordersList');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-ico">🍫</div><div class="empty-txt">Nenhum pedido aqui ainda</div></div>';
+    document.getElementById('ordersView').classList.remove('hidden');
+    return;
+  }
+
+  list.sort((a,b) => {
+    const s = o => (o.deliverToday && !o.delivered ? 0 : o.pending ? 1 : !o.delivered ? 2 : 3);
+    return s(a) - s(b);
+  });
+
+  const todayList   = list.filter(o =>  o.deliverToday && !o.delivered);
+  const pendingList = list.filter(o =>  o.pending);
+  const normalList  = list.filter(o => !o.deliverToday && !o.pending && !o.delivered);
+  const doneList    = list.filter(o =>  o.delivered);
+
+  let html = '';
+  const sec = (title, items) => {
+    if (!items.length) return;
+    html += `<div class="section-lbl">${title}</div>`;
+    items.forEach(o => { html += cardHtml(o); });
+  };
+
+  if (currentTab === 'todos') {
+    sec('🕯 Entregar Hoje', todayList);
+    sec('⚠️ A Confirmar', pendingList);
+    sec('📦 A Entregar', normalList);
+    sec('✅ Entregues', doneList);
+  } else {
+    list.forEach(o => { html += cardHtml(o); });
+  }
+
+  el.innerHTML = html;
+  document.getElementById('ordersView').classList.remove('hidden');
+}
+
+function cardHtml(o) {
+  const cls = ['order-card'];
+  if (o.delivered) cls.push('delivered');
+  if (o.pending)   cls.push('pending-card');
+  if (o.deliverToday && !o.delivered) cls.push('today-card');
+
+  let badges = '';
+  if (o.pickup)    badges += '<span class="badge b-retirou">✈ Retirou</span>';
+  if (o.paid)      badges += '<span class="badge b-pago">✔ Pago</span>';
+  else             badges += '<span class="badge b-npago">⏳ Pgto Pendente</span>';
+  if (o.delivered) badges += '<span class="badge b-entregue">✔ Entregue</span>';
+  if (o.deliverToday && !o.delivered) badges += '<span class="badge b-hoje">🕯 Hoje!</span>';
+  if (o.pending)   badges += '<span class="badge b-confirmar">⚠ A confirmar</span>';
+  if (o.deliveryDate && !o.deliverToday) {
+    const [y,m,d] = o.deliveryDate.split('-');
+    badges += `<span class="badge b-data">📅 ${d}/${m}/${y}</span>`;
+  }
+
+  const price = o.pricePaid > 0 ? `R$ ${o.pricePaid.toFixed(2).replace('.',',')}` : '–';
+
+  let addrHtml = '';
+  if (o.pickup) {
+    addrHtml = '<div class="addr-row"><span class="addr-text">📍 Veio retirar</span></div>';
+  } else if (o.address) {
+    const url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.address);
+    addrHtml = `<div class="addr-row"><span class="addr-text">📍 ${o.address}</span><a class="maps-btn" href="${url}" target="_blank">🗺 Maps</a></div>`;
+  } else {
+    addrHtml = '<div class="addr-row"><span class="addr-text" style="color:#bbb">📍 Endereço a confirmar</span></div>';
+  }
+
+  const notesHtml = o.notes ? `<div class="notes-box">${o.notes}</div>` : '';
+
+  let action = '';
+  if (!o.delivered) {
+    action = `<button class="btn-deliver" onclick="toggleDelivered(${o.id})">📦 Marcar como Entregue</button>`;
+  } else {
+    action = `<button class="btn-deliver is-delivered" onclick="toggleDelivered(${o.id})">✅ Entregue!</button>
+              <button class="btn-undo" onclick="toggleDelivered(${o.id})">↩ Desfazer</button>`;
+  }
+
+  return `<div class="${cls.join(' ')}" id="card-${o.id}">
+    <div class="card-inner">
+      <button class="btn-edit" onclick="openModal(${o.id})">✏️</button>
+      <div class="card-top">
+        <div>
+          <div class="card-name">${o.name}</div>
+          <div class="card-badges">${badges}</div>
+        </div>
+        <div class="card-price">${price}</div>
+      </div>
+      <div class="card-body">
+        <div class="combo-tag">${COMBOS[o.combo]||o.combo}</div>
+        <div class="items-text">${o.items||'–'}</div>
+        ${addrHtml}${notesHtml}${action}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderStats() {
+  const total     = orders.reduce((s,o) => s+o.pricePaid, 0);
+  const delivered = orders.filter(o=> o.delivered).length;
+  const pending   = orders.filter(o=>!o.delivered).length;
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val">R$${total.toFixed(0)}</div><div class="stat-lbl">Arrecadado</div></div>
+    <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-val">${orders.length}</div><div class="stat-lbl">Pedidos</div></div>
+    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-val">${delivered}</div><div class="stat-lbl">Entregues</div></div>
+    <div class="stat-card"><div class="stat-icon">🚚</div><div class="stat-val">${pending}</div><div class="stat-lbl">A Entregar</div></div>
+  `;
+  const pct = orders.length ? Math.round(delivered/orders.length*100) : 0;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = `${delivered} / ${orders.length} (${pct}%)`;
+}
+
+function renderDashboard() {
+  const cs = {};
+  Object.keys(COMBOS).forEach(k => { cs[k]={count:0,revenue:0}; });
+  orders.forEach(o => {
+    if (!cs[o.combo]) cs[o.combo]={count:0,revenue:0};
+    cs[o.combo].count++;
+    cs[o.combo].revenue += o.pricePaid;
+  });
+  const sorted = Object.entries(cs).filter(([,v])=>v.count>0).sort((a,b)=>b[1].count-a[1].count);
+  const maxC = sorted[0]?.[1].count||1;
+  const totalRev  = orders.reduce((s,o)=>s+o.pricePaid,0);
+  const paid      = orders.filter(o=>o.paid).length;
+  const unpaid    = orders.filter(o=>!o.paid).length;
+  const delivered = orders.filter(o=>o.delivered).length;
+  const todayCt   = orders.filter(o=>o.deliverToday&&!o.delivered).length;
+
+  let html = '<div class="dash-sec">Performance por Combo</div>';
+  sorted.forEach(([k,s]) => {
+    const pct = Math.round(s.count/maxC*100);
+    html += `<div class="combo-card">
+      <div class="combo-head">
+        <div class="combo-name">${COMBOS[k]||k}</div>
+        <div class="combo-stats">
+          <span class="combo-count">${s.count} pedido${s.count>1?'s':''}</span>
+          <span class="combo-rev">R$ ${s.revenue.toFixed(0)} arrecadados</span>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+
+  html += '<div class="dash-sec">Resumo Financeiro</div>';
+  html += row('Total arrecadado', `R$ ${totalRev.toFixed(2).replace('.',',')}`);
+  html += row('Pedidos pagos', `${paid} de ${orders.length}`);
+  html += row('Pagamentos pendentes', `${unpaid} pedido${unpaid!==1?'s':''}`);
+  html += '<div class="dash-sec">Entregas</div>';
+  html += row('Entregues', `${delivered} de ${orders.length}`);
+  html += row('A entregar', `${orders.length-delivered} pedido${(orders.length-delivered)!==1?'s':''}`);
+  if (todayCt>0) html += row('🕯 Entregar hoje', `${todayCt} pedido${todayCt>1?'s':''}`);
+
+  document.getElementById('dashView').innerHTML = html;
+}
+
+function row(l,v) {
+  return `<div class="sum-row"><span class="sum-lbl">${l}</span><span class="sum-val">${v}</span></div>`;
+}
+
+/* ======================================================
+   ACTIONS
+====================================================== */
+function switchTab(t) { currentTab=t; render(); }
+
+function toggleDelivered(id) {
+  const o = orders.find(x=>x.id===id);
+  if(!o) return;
+  o.delivered = !o.delivered;
+  saveOrders();
+  toast(o.delivered ? `✅ ${o.name} marcado como entregue!` : `↩ Entrega desfeita para ${o.name}`);
+  render();
+}
+
+/* ======================================================
+   MODAL
+====================================================== */
+function openModal(id) {
+  document.getElementById('orderForm').reset();
+  const del = document.getElementById('btnDelete');
+  if (id) {
+    const o = orders.find(x=>x.id===id);
+    if (!o) return;
+    document.getElementById('modalTitle').textContent = `Editar — ${o.name}`;
+    document.getElementById('fId').value      = o.id;
+    document.getElementById('fName').value    = o.name;
+    document.getElementById('fCombo').value   = o.combo;
+    document.getElementById('fPrice').value   = o.pricePaid||'';
+    document.getElementById('fDate').value    = o.deliveryDate||'';
+    document.getElementById('fItems').value   = o.items||'';
+    document.getElementById('fAddress').value = o.address||'';
+    document.getElementById('fNotes').value   = o.notes||'';
+    document.getElementById('fPaid').checked      = !!o.paid;
+    document.getElementById('fDelivered').checked = !!o.delivered;
+    document.getElementById('fPickup').checked    = !!o.pickup;
+    document.getElementById('fPending').checked   = !!o.pending;
+    del.classList.remove('hidden');
+  } else {
+    document.getElementById('modalTitle').textContent = 'Novo Pedido 🍫';
+    document.getElementById('fId').value = '';
+    del.classList.add('hidden');
+  }
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function saveOrder(e) {
+  e.preventDefault();
+  const id = document.getElementById('fId').value;
+  const data = {
+    name:         document.getElementById('fName').value.trim(),
+    combo:        document.getElementById('fCombo').value,
+    pricePaid:    parseFloat(document.getElementById('fPrice').value)||0,
+    deliveryDate: document.getElementById('fDate').value||null,
+    items:        document.getElementById('fItems').value.trim()||null,
+    address:      document.getElementById('fAddress').value.trim()||null,
+    notes:        document.getElementById('fNotes').value.trim()||null,
+    paid:         document.getElementById('fPaid').checked,
+    delivered:    document.getElementById('fDelivered').checked,
+    pickup:       document.getElementById('fPickup').checked,
+    pending:      document.getElementById('fPending').checked,
+    deliverToday: false
+  };
+  if (id) {
+    const idx = orders.findIndex(o=>o.id===parseInt(id));
+    if (idx>=0) orders[idx]={...orders[idx],...data};
+    toast('✏️ Pedido atualizado!');
+  } else {
+    data.id = nextId++;
+    orders.push(data);
+    toast('🍫 Novo pedido adicionado!');
+  }
+  saveOrders(); closeModal(); render();
+}
+
+function deleteCurrentOrder() {
+  const id = parseInt(document.getElementById('fId').value);
+  if (!id) return;
+  const o = orders.find(x=>x.id===id);
+  if (!confirm(`Excluir pedido de ${o?.name}?`)) return;
+  orders = orders.filter(x=>x.id!==id);
+  saveOrders(); closeModal(); toast('🗑 Pedido excluído.'); render();
+}
+
+/* ======================================================
+   SYNC
+====================================================== */
+function showSyncMenu() { document.getElementById('syncModal').classList.add('open'); }
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(orders,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `brownie-proposito-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('📤 Dados exportados!');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!Array.isArray(data)) throw 0;
+      orders = data;
+      nextId = Math.max(...orders.map(o=>o.id))+1;
+      saveOrders();
+      document.getElementById('syncModal').classList.remove('open');
+      render(); toast('📥 Dados importados!');
+    } catch { alert('Arquivo inválido.'); }
+  };
+  reader.readAsText(file);
+}
+
+function resetToInitial() {
+  if (!confirm('Restaurar os dados originais?')) return;
+  orders = deepCopy(SEED);
+  nextId = Math.max(...orders.map(o=>o.id))+1;
+  saveOrders();
+  document.getElementById('syncModal').classList.remove('open');
+  render(); toast('↺ Dados restaurados!');
+}
+
+/* ======================================================
+   TOAST & BACKDROP
+====================================================== */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+['modal','syncModal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    if (e.target.id === id) document.getElementById(id).classList.remove('open');
+  });
+});
+
+render();
+</script>
+</body>
+</html>
